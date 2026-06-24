@@ -1,6 +1,6 @@
 ---
 name: reduce-edr-detections
-description: Use when reducing VirusTotal/EDR detection rates on compiled binaries — systematic A/B testing methodology with comprehensive PE structural analysis for identifying and eliminating ML classifier signals
+description: Use when reducing VirusTotal/EDR detection rates on compiled binaries — A/B testing + PE structural analysis for ML classifier signals, plus a bisection methodology for locating named YARA-style signatures
 allowed-tools: Read, Bash, Grep, Glob, Write, Edit, Agent, AskUserQuestion
 ---
 
@@ -263,6 +263,8 @@ Final validation with 20–30 samples of the real payload. Record as the release
 ## Localizing a Persistent Named Signature (Bisection Method)
 
 Use this when **one specific named vendor signature** keeps firing on 100% of your samples after Phases 1–4 have shifted the ML/heuristic cluster. Vendor-specific named labels (e.g., `Trojan/Win.Sliver.R774471`, `WinGo/SomeFamily.A`) that are stable across distinct file hashes are YARA-style byte/string rules — Phase 3 statistical changes don't move them and never will. You have to find the literal feature the rule keys on and remove it at the source.
+
+This is the YARA-fix track of [Core Principle 1](#core-principles) (Triage detection type before choosing remediation). The Phases 1–5 flow handles the ML side; this section handles the YARA side.
 
 ### When to use
 - A single named signature is at 100/100% across your population while other engines fluctuate
